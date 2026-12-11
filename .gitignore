@@ -10,3 +10,4 @@ deployment/
 *.build/
 *.dist/
 *.onefile-build/
+.devin/
