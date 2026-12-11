@@ -1,7 +1,7 @@
 import json
 import io
 from datetime import datetime, timezone
-from pygbx import Gbx, GbxType
+from .replay_login import get_replay_login, GbxFormatError
 
 def parse_tmx_content(results: list, map_uid: str, identities: list[dict], seen_identities: set) -> list[dict]:
     output = []
@@ -64,14 +64,11 @@ def read_json(filename):
     return json.loads(file_str)
 
 def process_replay(content: bytes):
-    g = Gbx(io.BytesIO(content))
     try:
-        replay = g.get_class_by_id(GbxType.REPLAY_RECORD)
-        _ = replay.track
-    except AttributeError:
-        replay = g.get_class_by_id(GbxType.REPLAY_RECORD_OLD)
-        _ = replay.track
-    return replay.driver_login
+        return get_replay_login(content)
+    except GbxFormatError:
+        print("Unable to parse replay.")
+        return None
 
 def parse_external_id(id_str: str, provider: str):
     if provider == "TMX":

@@ -118,3 +118,4 @@ def fetch_user(session: Session, user_id: int, fetch_count: int = 100):
     except Exception:
         pass
     return user_id, None
+
